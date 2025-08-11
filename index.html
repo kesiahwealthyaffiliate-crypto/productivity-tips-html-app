@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Simple HTML apps</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Tips</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .title {
+            color: #333;
+            font-size: 2.2em;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .tip-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .tip-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-text {
+            font-size: 1.3em;
+            line-height: 1.6;
+            color: #555;
+            font-weight: 400;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .tip-counter {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 1.8em;
+            }
+            
+            .tip-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">💡 Productivity Tips</h1>
+        
+        <div class="tip-container">
+            <p class="tip-text" id="tipText">Click the button below to get a productivity tip!</p>
+        </div>
+        
+        <button class="btn" onclick="showRandomTip()">Get New Tip</button>
+        
+        <p class="tip-counter" id="tipCounter">Ready to boost your productivity?</p>
+    </div>
+
+    <script>
+        const productivityTips = [
+            "Use the 2-minute rule: If a task takes less than 2 minutes, do it immediately instead of adding it to your to-do list.",
+            "Try the Pomodoro Technique: Work for 25 minutes, then take a 5-minute break. Repeat 4 times, then take a longer break.",
+            "Batch similar tasks together to minimize context switching and maintain focus.",
+            "Start your day by tackling your most important or challenging task when your energy is highest.",
+            "Keep your workspace clean and organized. A cluttered space leads to a cluttered mind.",
+            "Use the 'parking lot' method: Write down distracting thoughts to deal with later so you can stay focused now.",
+            "Plan your next day the evening before to start each morning with clear direction.",
+            "Turn off non-essential notifications during focused work sessions.",
+            "Use natural light when possible - it helps maintain energy and focus throughout the day.",
+            "Take regular breaks to prevent burnout and maintain consistent productivity.",
+            "Set specific, measurable goals rather than vague intentions like 'be more productive'.",
+            "Use keyboard shortcuts to save small amounts of time that add up significantly.",
+            "Prepare for meetings with clear agendas to make them more efficient and purposeful.",
+            "Learn to say 'no' to commitments that don't align with your priorities.",
+            "Use templates for recurring tasks to save time and ensure consistency.",
+            "Schedule specific times for checking email instead of constantly monitoring your inbox.",
+            "Keep a 'done' list alongside your to-do list to track and celebrate your accomplishments.",
+            "Use the 80/20 rule: Focus on the 20% of activities that produce 80% of your results.",
+            "Take advantage of your natural energy rhythms - schedule demanding work during your peak hours.",
+            "Automate repetitive tasks whenever possible using tools and technology.",
+            "Set artificial deadlines that are earlier than the real ones to create buffer time.",
+            "Use music or ambient sounds to create a productive atmosphere that helps you focus.",
+            "Practice single-tasking instead of multitasking for better quality work and less stress.",
+            "Create rituals to signal the start and end of focused work sessions.",
+            "Keep healthy snacks nearby to maintain steady energy without blood sugar crashes."
+        ];
+
+        let tipCount = 0;
+
+        function showRandomTip() {
+            const randomIndex = Math.floor(Math.random() * productivityTips.length);
+            const tipText = document.getElementById('tipText');
+            const tipCounter = document.getElementById('tipCounter');
+            
+            tipText.style.opacity = '0';
+            
+            setTimeout(() => {
+                tipText.textContent = productivityTips[randomIndex];
+                tipCount++;
+                tipCounter.textContent = `Tip ${tipCount} of ${productivityTips.length} total tips`;
+                tipText.style.opacity = '1';
+            }, 200);
+        }
+
+        // Add fade transition to tip text
+        document.getElementById('tipText').style.transition = 'opacity 0.3s ease';
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
