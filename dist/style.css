@@ -1,0 +1,38 @@
+/* Background gradient animation */
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Tip counter highlight effect */
+.tip-counter {
+  transition: color 0.5s ease, transform 0.3s ease;
+}
+
+.tip-counter.highlight {
+  color: #667eea;
+  transform: scale(1.1);
+}
+
+/* Product hover glow */
+.product:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3), 0 0 15px rgba(102, 126, 234, 0.2);
+}
+
+/* Button hover glow */
+.btn:hover {
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6), 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+/* Smooth fade for tip text */
+.tip-text {
+  transition: opacity 0.4s ease;
+}
